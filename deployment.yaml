@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: saturday-web-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: saturday-web-app
+  template:
+    metadata:
+      labels:
+        app: saturday-web-app
+    spec:
+      containers:
+        - name: saturday-web
+          image: nginx:stable
+          ports:
+            - containerPort: 80
